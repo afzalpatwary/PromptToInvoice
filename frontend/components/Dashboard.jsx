@@ -85,7 +85,7 @@ const Dashboard = () => {
       const headers = { Accept: "application/json" };
       if (token) headers["Authorization"] = `Bearer ${token}`;
 
-      const res = await fetch(`${API_BASE_URL}/api/invoices`, { method: "GET", headers });
+      const res = await fetch(`${API_BASE}/api/invoices`, { method: "GET", headers });
 
       const json = await res.json().catch(() => null);
 
@@ -133,7 +133,7 @@ const Dashboard = () => {
       const token = await obtainToken();
       if (!token) return;
 
-      const res = await fetch(`${API_BASE_URL}/api/businessProfile/me`, {
+      const res = await fetch(`${API_BASE}/api/businessProfile/me`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
